@@ -89,12 +89,6 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\SearchController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-*/
-
 Route::get('/', function () {
     return view('welcome');
 });
@@ -204,3 +198,12 @@ class HomeController extends Controller
 - Mỗi object (instance) của model tương ứng với một dòng (record/row) trong bảng.
 
 - Giúp bạn làm việc với dữ liệu không cần viết SQL trực tiếp, mà dùng cú pháp hướng đối tượng.
+
+# Sprint Meeting 7
+## User Story 14: Restful API (get)
+* Miêu tả: 
+- RESTful API là một kiểu giao tiếp giữa client và server (thường qua HTTP) tuân theo các nguyên tắc REST (Representational State Transfer)
++ Client (frontend, app di động, Postman, v.v.) gửi yêu cầu (request) đến server.
++ Server (Laravel) trả về dữ liệu (response), thường ở dạng JSON.
+## User Story 15: Restful API (Post)
+- Phương thức POST được dùng để tạo mới một bản ghi trong cơ sở dữ liệu (database).
