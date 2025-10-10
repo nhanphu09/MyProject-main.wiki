@@ -201,7 +201,7 @@ class HomeController extends Controller
 
 # Sprint Meeting 7
 ## User Story 14: Restful API (get)
-* Miêu tả: 
+### Miêu tả: 
 - RESTful API là một kiểu giao tiếp giữa client và server (thường qua HTTP) tuân theo các nguyên tắc REST (Representational State Transfer)
 + Client (frontend, app di động, Postman, v.v.) gửi yêu cầu (request) đến server.
 + Server (Laravel) trả về dữ liệu (response), thường ở dạng JSON.
