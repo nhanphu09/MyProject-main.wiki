@@ -668,10 +668,81 @@ Một vài cú pháp Blade quan trọng
 <img width="653" height="404" alt="Screenshot 2025-10-16 at 6 09 13 PM" src="https://github.com/user-attachments/assets/50463ca5-3c14-42e0-b890-ec49e2a089e5" />
 
 # Sprint Meeting 7
-## User Story 14: Restful API (get)
-### Miêu tả: 
+ 
 - RESTful API là một kiểu giao tiếp giữa client và server (thường qua HTTP) tuân theo các nguyên tắc REST (Representational State Transfer)
 + Client (frontend, app di động, Postman, v.v.) gửi yêu cầu (request) đến server.
 + Server (Laravel) trả về dữ liệu (response), thường ở dạng JSON.
+```
+// ============================================================
+    // ============== RESTful API (cho SportX app) ================
+    // ============================================================
+
+    public function apiIndex()
+    {
+        return response()->json(Product::orderBy('created_at', 'desc')->get(), 200);
+    }
+
+    public function apiShow($id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        return response()->json($product, 200);
+    }
+
+    public function apiStore(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'image_url' => 'nullable|string', // Nếu bạn upload qua API thì dùng URL
+        ]);
+
+        $product = Product::create($validated);
+        return response()->json($product, 201);
+    }
+
+    public function apiUpdate(Request $request, $id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        $product->update($request->only(['title', 'price', 'image_url']));
+        return response()->json($product, 200);
+    }
+
+    public function apiDestroy($id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        $product->delete();
+        return response()->json(['message' => 'Product deleted successfully'], 200);
+    }
+```
+```
+Route::get('/products', [ProductController::class, 'apiIndex']);
+Route::get('/products/{id}', [ProductController::class, 'apiShow']);
+Route::post('/products', [ProductController::class, 'apiStore']);
+Route::put('/products/{id}', [ProductController::class, 'apiUpdate']);
+Route::delete('/products/{id}', [ProductController::class, 'apiDestroy']);
+```
+
+## User Story 14: Restful API (get)
+
+<img width="1675" height="739" alt="Screenshot 2025-10-16 at 6 43 37 PM" src="https://github.com/user-attachments/assets/6ac2f673-a9af-4ba0-8204-e86e852ec3e1" />
+
 ## User Story 15: Restful API (Post)
-- Phương thức POST được dùng để tạo mới một bản ghi trong cơ sở dữ liệu (database).
+<img width="1232" height="736" alt="Screenshot 2025-10-16 at 7 38 18 PM" src="https://github.com/user-attachments/assets/245dcc0a-1c20-4667-9015-9c7e5289af4e" />
+
+## User Story 16: Restful API (PUT)
+<img width="1242" height="824" alt="Screenshot 2025-10-16 at 7 40 41 PM" src="https://github.com/user-attachments/assets/a5718433-8fc2-4b3c-b311-87a56ab93b6e" />
+
+## User Story 17: Restful API (DELETE)
+<img width="1246" height="802" alt="Screenshot 2025-10-16 at 7 45 03 PM" src="https://github.com/user-attachments/assets/b786ca0c-52d9-47b5-bbc8-68edeca4da3f" />
