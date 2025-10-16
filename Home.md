@@ -19,6 +19,25 @@ PHP code must end with ?> tag (nếu cần, với file PHP thuần có thể b�
 
 Code runs without syntax error in PHP interpreter.
 
+```
+$duong = "Duong";
+        echo $duong . "<br>";
+
+        $age = 19;
+        if ($age > 18) {    
+            echo "Du tuoi bau cu<br>";
+        } else {
+            echo "Khong du tuoi<br>";
+        }
+
+        $a = 5;
+        $b = 10;
+        $sum = $a + $b;
+        echo "sum = $sum<br>";
+```
+<img width="513" height="162" alt="Screenshot 2025-10-16 at 12 57 31 PM" src="https://github.com/user-attachments/assets/d49196be-abfd-4064-a136-9dde3768689b" />
+
+
 
 ## User Story 2: PHP Programming Control
 
@@ -33,6 +52,36 @@ Developer can implement conditional branching using if/else/switch.
 Developer can iterate through collections with for, while, foreach.
 
 Control structures execute correctly and produce expected output.
+
+```
+class Test extends Controller
+{
+    public function index()
+    {
+        $age = 20;
+        $output = '';
+
+        // If - else
+        if ($age >= 18) {
+            $output .= "Bạn đã đủ tuổi trưởng thành.";
+        } else {
+            $output .= "Bạn chưa đủ tuổi.";
+        }
+
+        $output .= "<br>Số từ 1 đến 5: ";
+        for ($i = 1; $i <= 5; $i++) {
+            $output .= $i . " ";
+        }
+
+        $colors = ["Đỏ", "Xanh", "Vàng"];
+        $output .= "<br>Màu sắc: ";
+        foreach ($colors as $color) {
+            $output .= $color . " ";
+        }
+
+        return $output;
+    }
+}
 
 ## User Story 3: Methods in PHP
 
